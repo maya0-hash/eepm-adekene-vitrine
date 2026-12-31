@@ -3,132 +3,149 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contacts - EEPM Kalaban coro Adékène</title>
+  <title>Contacts utiles — EEPM</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-light">
-
-  <nav class="navbar navbar-light bg-white border-bottom sticky-top">
-    <div class="container">
-      <a href="index.html" class="btn btn-outline-secondary btn-sm">
-        <i class="bi bi-arrow-left"></i> Retour à l'accueil
-      </a>
-      <span class="navbar-text fw-semibold">Contacts de l'église</span>
+<body>
+  <header class="site-header py-3 mb-3">
+    <div class="container" style="max-width: 760px;">
+      <div class="row align-items-center g-2">
+        <div class="col-2 text-start">
+          <a id="retour-eglise" href="eglise.html" class="btn btn-outline-success btn-sm" aria-label="Retour à l'église">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="col-8 text-center">
+          <h1 class="h5 fw-bold site-title mb-0">Contacts utiles</h1>
+          <small id="eglise-label" class="text-muted"></small>
+        </div>
+        <div class="col-2 text-end">
+          <a href="index.html" class="btn btn-outline-success btn-sm">Portail</a>
+        </div>
+      </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="container py-4" style="max-width: 760px;">
-    <div class="p-3 p-sm-4 rounded bg-white bg-opacity-95 shadow-sm border-start border-4 border-success mb-4">
-      <h1 class="h4 fw-bold text-dark mb-1">Contacts utiles</h1>
-      <p class="text-body-secondary small mb-0">
-        EEPM Kalaban coro Adékène — Responsables de l'église, suivi du gestionnaire du site en support.
+  <main class="container pb-5 vstack gap-3" style="max-width: 760px;">
+    <section class="contact-hero-card">
+      <h2 class="h3 fw-bold mb-1">Contacts utiles</h2>
+      <p id="contacts-intro" class="text-secondary mb-0">
+        Responsables de l'église, suivi du gestionnaire du site en support.
       </p>
-    </div>
+    </section>
 
-    <div id="contacts-liste" class="vstack gap-3"></div>
+    <div id="contacts-stack" class="vstack gap-3"></div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Remplace les valeurs ci-dessous par les coordonnées officielles (format WhatsApp : indicatif + numéro sans '+' ni espaces, ex. 22370000000)
-    const CONTACTS = [
-      {
-        role: "Pasteur",
-        nom: "À renseigner",
-        email: "pasteur@exemple.org",
-        tel: "+223 00 00 00 00",
-        whatsapp: "22300000000",
-        badgeClass: "bg-dark",
-        message: "Bonjour Pasteur, je souhaite échanger avec vous."
-      },
-      {
-        role: "Vice-président du conseil de l'église",
-        nom: "À renseigner",
-        email: "conseil@exemple.org",
-        tel: "+223 00 00 00 00",
-        whatsapp: "22300000000",
-        badgeClass: "bg-secondary",
-        message: "Bonjour, je souhaite contacter le conseil de l'église."
-      },
-      {
-        role: "Président de la jeunesse",
-        nom: "À renseigner",
-        email: "jeunesse@exemple.org",
-        tel: "+223 00 00 00 00",
-        whatsapp: "22300000000",
-        badgeClass: "bg-primary",
-        message: "Bonjour, je souhaite contacter la jeunesse de l'église."
-      },
-      {
-        role: "Présidente des femmes",
-        nom: "À renseigner",
-        email: "femmes@exemple.org",
-        tel: "+223 00 00 00 00",
-        whatsapp: "22300000000",
-        badgeClass: "bg-primary",
-        message: "Bonjour, je souhaite contacter l'association des femmes."
-      },
-      {
-        role: "Gestionnaire du site web",
-        nom: "Abraham le n10",
-        email: "webmaster@exemple.org",
-        tel: "+223 00 00 00 00",
-        whatsapp: "22300000000",
-        badgeClass: "bg-success",
-        message: "Bonjour, je vous contacte au sujet du site de l'EEPM Kalaban coro Adékène."
+  <script type="module">
+    import { normalizeKey, escapeHTML } from "./js/annonce-portail.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("eglise") || "kalaban-coro-adekene";
+    document.getElementById("retour-eglise").href = `eglise.html?eglise=${encodeURIComponent(slug)}`;
+
+    function safeExternalUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+      } catch {
+        return "";
       }
-    ];
-
-    function escapeHTML(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
     }
 
-    function cleanPhoneHref(tel) {
-      return String(tel || "").replace(/[^\d+]/g, "");
+    function safeTel(tel) {
+      const cleaned = String(tel || "").replace(/[^+\d]/g, "");
+      return cleaned ? `tel:${cleaned}` : "";
     }
 
-    function cleanWhatsApp(wa) {
-      return String(wa || "").replace(/\D/g, "");
-    }
+    function renderCarteContact(c) {
+      const variant = ["prioritaire", "secondaire", "bleu", "vert"].includes(c.badge_variant)
+        ? c.badge_variant
+        : "secondaire";
 
-    const container = document.getElementById("contacts-liste");
-    container.innerHTML = CONTACTS.map((c, idx) => {
-      const waDigits = cleanWhatsApp(c.whatsapp);
-      const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(c.message || "")}`;
-      const telHref = cleanPhoneHref(c.tel);
-      const borderClass = idx === 0 ? "border-start border-4 border-success" : "";
+      const waUrl = safeExternalUrl(c.whatsapp);
+      const telHref = safeTel(c.telephone);
+      const email = String(c.email || "").trim();
 
       return `
-        <article class="card shadow-sm border-0 ${borderClass}">
-          <div class="card-body p-3 p-sm-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-              <h2 class="h6 fw-bold mb-0">${escapeHTML(c.role)}</h2>
-              <span class="badge ${escapeHTML(c.badgeClass)}">${idx === 0 ? "Prioritaire" : "Responsable"}</span>
+        <article class="contact-person-card">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <h3 class="h6 fw-bold mb-1">${escapeHTML(c.role || "Contact")}</h3>
+              <div class="text-secondary small">${escapeHTML(c.nom || "À renseigner")}</div>
             </div>
-            <div class="text-muted small mb-3">${escapeHTML(c.nom)}</div>
+            ${c.badge ? `<span class="contact-badge contact-badge--${variant}">${escapeHTML(c.badge)}</span>` : ""}
+          </div>
 
-            <div class="d-flex flex-wrap gap-2">
-              <a href="mailto:${escapeHTML(c.email)}" class="btn btn-sm btn-outline-dark">
-                <i class="bi bi-envelope me-1"></i> ${escapeHTML(c.email)}
+          <div class="contact-actions">
+            ${email ? `
+              <a href="mailto:${escapeHTML(email)}" class="contact-action-btn">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <span>${escapeHTML(email)}</span>
               </a>
-              <a href="tel:${escapeHTML(telHref)}" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-telephone me-1"></i> ${escapeHTML(c.tel)}
+            ` : ""}
+            ${telHref ? `
+              <a href="${escapeHTML(telHref)}" class="contact-action-btn">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <span>${escapeHTML(c.telephone)}</span>
               </a>
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success">
-                <i class="bi bi-whatsapp me-1"></i> WhatsApp
+            ` : ""}
+            ${waUrl ? `
+              <a href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer" class="contact-action-btn contact-action-btn--whatsapp">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span>WhatsApp</span>
               </a>
-            </div>
+            ` : ""}
           </div>
         </article>
       `;
-    }).join("");
+    }
+
+    fetch("data/eglises.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((liste) => {
+        const eglise = liste.find((e) => normalizeKey(e.slug) === normalizeKey(slug)) || liste[0];
+        if (!eglise) return;
+
+        const nomEglise = eglise.nom || slug;
+        document.title = `Contacts utiles — ${nomEglise}`;
+        document.getElementById("eglise-label").textContent = nomEglise;
+        document.getElementById("contacts-intro").textContent =
+          `${nomEglise} — Responsables de l'église, suivi du gestionnaire du site en support.`;
+
+        const stack = document.getElementById("contacts-stack");
+        const listeContacts = Array.isArray(eglise.contacts_liste) ? eglise.contacts_liste : [];
+
+        if (listeContacts.length) {
+          stack.innerHTML = listeContacts.map(renderCarteContact).join("");
+          return;
+        }
+
+        const c = eglise.contacts || {};
+        const fallback = (c.telephone || c.whatsapp || c.email || c.adresse)
+          ? [{
+              role: "Secrétariat / Accueil",
+              nom: c.adresse || nomEglise,
+              badge: "Prioritaire",
+              badge_variant: "prioritaire",
+              email: c.email,
+              telephone: c.telephone,
+              whatsapp: c.whatsapp
+            }]
+          : [];
+
+        stack.innerHTML = fallback.length
+          ? fallback.map(renderCarteContact).join("")
+          : `<div class="contact-hero-card text-muted">Aucun contact renseigné pour cette église.</div>`;
+      })
+      .catch(console.error);
   </script>
+
+  <script type="module">
+  import { monterFooterNonOfficiel } from "./js/footer.js";
+  monterFooterNonOfficiel();
+</script>
 </body>
 </html>
