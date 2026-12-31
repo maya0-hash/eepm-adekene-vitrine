@@ -1,0 +1,123 @@
+
+ [
+  {
+    "slug": "kalaban-coro-adekene",
+    "nom": "EEPM Kalaban coro Adékène",
+    "ville": "Bamako",
+    "horaires": "Dimanche : 8h00 et 10h00",
+    "logo": "/images/eglises/kalaban-coro-adeken/logo-adeken.png",
+    "photo": "/images/eglises/kalaban-coro-adeken/couverture-adeken.jpg",
+    "reseaux": {
+      "facebook": "https://www.facebook.com/share/1AAVUaecni/?mibextid=wwXIfr/",
+      "youtube": "https://youtube.com/@egliseevangeliqueprodekala385?si=R7tM_9irzFVd4blE",
+      "tiktok": "https://www.tiktok.com/@eglisedekalabancoroadeke?_r=1&_t=ZS-9CQGKF1H2gu"
+    },
+    "contacts_liste": [
+  {
+    "role": "Pasteur",
+    "nom": "À renseigner",
+    "badge": "Prioritaire",
+    "badge_variant": "prioritaire",
+    "email": "pasteur@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Vice-président du conseil de l'église",
+    "nom": "À renseigner",
+    "badge": "Responsable",
+    "badge_variant": "secondaire",
+    "email": "conseil@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Président de la jeunesse",
+    "nom": "À renseigner",
+    "badge": "Responsable",
+    "badge_variant": "bleu",
+    "email": "jeunesse@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Présidente des femmes",
+    "nom": "À renseigner",
+    "badge": "Responsable",
+    "badge_variant": "bleu",
+    "email": "femmes@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Gestionnaire du site web",
+    "nom": "Abraham le n10",
+    "badge": "Responsable",
+    "badge_variant": "vert",
+    "email": "webmaster@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  }
+]
+  },
+
+  {
+    "slug": "eglise-n2",
+    "nom": "EEPM Église locale n°2",
+    "zone": "Bamako",
+    "logo": "images/logos/eglise-n2.png",
+    "description": "Église locale n°2 — Annonces, cultes et liens utiles.",
+  "reseaux": {
+      "facebook": "https://www.facebook.com/share/1AAVUaecni/?mibextid=wwXIfr/",
+      "youtube": "https://youtube.com/@egliseevangeliqueprodekala385?si=R7tM_9irzFVd4blE",
+      "tiktok": "https://www.tiktok.com/@eglisedekalabancoroadeke?_r=1&_t=ZS-9CQGKF1H2gu"
+    },
+    "contacts_liste": [
+  {
+    "role": "Pasteur",
+    "nom": "À renseigner",
+    "badge": "Prioritaire",
+    "badge_variant": "prioritaire",
+    "email": "pasteur@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Vice-président du conseil de l'église",
+    "nom": "À renseigner",
+    "badge": "Responsable",
+    "badge_variant": "secondaire",
+    "email": "conseil@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Président de la jeunesse",
+    "nom": "À renseigner",
+    "badge": "Responsable",
+    "badge_variant": "bleu",
+    "email": "jeunesse@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Présidente des femmes",
+    "nom": "À renseigner",
+    "badge": "Responsable",
+    "badge_variant": "bleu",
+    "email": "femmes@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  },
+  {
+    "role": "Gestionnaire du site web",
+    "nom": "Abraham le n10",
+    "badge": "Responsable",
+    "badge_variant": "vert",
+    "email": "webmaster@exemple.org",
+    "telephone": "+223 00 00 00 00",
+    "whatsapp": "https://wa.me/22300000000"
+  }
+]
+  }
+]
