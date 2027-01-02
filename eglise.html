@@ -68,6 +68,16 @@
         </span>
       </a>
 
+      <a id="lien-priere-chaine" href="priere-en-chaine.html" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-between py-3 px-3 mb-2 rounded-3 shadow-sm">
+        <span class="d-flex align-items-center gap-2">
+          <i class="bi bi-link-45deg fs-5" aria-hidden="true"></i>
+          <span class="fw-semibold">Prière en chaîne</span>
+        </span>
+        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill">
+          Bientôt
+        </span>
+      </a>
+
       <!-- 4. Liens réseaux sociaux (directs) -->
       <div id="liens-reseaux" class="taplink-stack"></div>
 
@@ -93,6 +103,10 @@
     document.getElementById("lien-annonces").href = `annonces.html?eglise=${encodedSlug}`;
     document.getElementById("lien-prieres").href = `prieres.html?eglise=${encodedSlug}`;
     document.getElementById("lien-contact").href = `contact.html?eglise=${encodedSlug}`;
+    const lienPriereChaine = document.getElementById("lien-priere-chaine");
+    if (lienPriereChaine && slug) {
+      lienPriereChaine.href = `priere-en-chaine.html?eglise=${encodeURIComponent(slug)}`;
+    }
 
     afficherBandeauAnnonce({
       titreId: "annonce-locale-titre",
