@@ -110,5 +110,42 @@
     });
   }
 </script>
+
+<div id="pwa-install-banner" class="text-center my-3 d-none">
+  <button id="btn-install-pwa" type="button" class="btn btn-success btn-sm rounded-pill px-3 shadow-sm">
+    <i class="bi bi-download me-1" aria-hidden="true"></i>
+    Installer l'application
+  </button>
+</div>
+
+<script>
+  let deferredPrompt = null;
+  const installBanner = document.getElementById("pwa-install-banner");
+  const installBtn = document.getElementById("btn-install-pwa");
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (installBanner) installBanner.classList.remove("d-none");
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (outcome === "accepted" && installBanner) {
+        installBanner.classList.add("d-none");
+      }
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    if (installBanner) installBanner.classList.add("d-none");
+  });
+</script>
+
 </body>
 </html>
